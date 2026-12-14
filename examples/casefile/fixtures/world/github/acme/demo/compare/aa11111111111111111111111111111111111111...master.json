@@ -1,0 +1,11 @@
+{
+  "fetched_at": "2026-11-20T20:00:00Z",
+  "data": {
+    "status": "ahead",
+    "ahead_by": 3,
+    "behind_by": 0,
+    "base_commit": {
+      "sha": "aa11111111111111111111111111111111111111"
+    }
+  }
+}

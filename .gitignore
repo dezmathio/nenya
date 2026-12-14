@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+node_modules/
+viewer/out/
+viewer/dist/
+
+# Environment and secrets
+.env
+.env.*
+.envrc
+*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local data
+*.db
+*.sqlite
+nenya-traces/
+captures/

@@ -1,0 +1,17 @@
+{
+  "fetched_at": "2026-11-20T20:00:00Z",
+  "data": {
+    "sha": "aa11111111111111111111111111111111111111",
+    "html_url": "https://github.com/acme/demo/commit/aa11111111111111111111111111111111111111",
+    "commit": {
+      "author": {
+        "name": "owner",
+        "date": "2026-11-16T19:10:49Z"
+      },
+      "message": "Update the operations rotation for Season Aurora."
+    },
+    "author": {
+      "login": "owner"
+    }
+  }
+}

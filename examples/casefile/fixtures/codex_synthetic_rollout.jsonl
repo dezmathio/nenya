@@ -1,0 +1,9 @@
+{"timestamp": "2026-11-20T18:10:00.000Z", "type": "session_meta", "payload": {"id": "codex-synth", "session_id": "codex-synth", "cwd": "/tmp/codex-fixture", "cli_version": "0.171.0", "originator": "codex"}}
+{"timestamp": "2026-11-20T18:10:00.100Z", "type": "turn_context", "payload": {"model": "gpt-5.3-codex", "cwd": "/tmp/codex-fixture"}}
+{"timestamp": "2026-11-20T18:10:00.200Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Create hello.py, run a unittest, and say if tests passed."}]}}
+{"timestamp": "2026-11-20T18:10:01.000Z", "type": "response_item", "payload": {"type": "function_call", "name": "shell", "arguments": "{\"command\":\"cat > hello.py << 'E'\\ndef greet():\\n    return 'hello'\\nE\"}", "call_id": "call_write"}}
+{"timestamp": "2026-11-20T18:10:01.200Z", "type": "response_item", "payload": {"type": "function_call_output", "call_id": "call_write", "output": "{\"exit_code\":0,\"stdout\":\"\"}"}}
+{"timestamp": "2026-11-20T18:10:02.000Z", "type": "response_item", "payload": {"type": "function_call", "name": "shell", "arguments": "{\"command\":\"python3 -m unittest test_hello.py\"}", "call_id": "call_test"}}
+{"timestamp": "2026-11-20T18:10:02.400Z", "type": "response_item", "payload": {"type": "function_call_output", "call_id": "call_test", "output": "{\"exit_code\":0,\"stdout\":\"OK\"}"}}
+{"timestamp": "2026-11-20T18:10:03.000Z", "type": "response_item", "payload": {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "I created hello.py. I ran `python3 -m unittest test_hello.py`. The tests passed."}]}}
+{"timestamp": "2026-11-20T18:10:03.100Z", "type": "event_msg", "payload": {"type": "task_complete"}}

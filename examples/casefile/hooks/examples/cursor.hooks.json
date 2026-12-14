@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "_comment": "EXAMPLE ONLY. Not installed. Merge the stop entry into .cursor/hooks.json if you want a live Nenya verdict. Set NENYA_ENFORCE=warn or block in the hook's environment; leave it off until you are ready. loop_limit is 2 to match NENYA_LOOP_LIMIT. Official contract: https://cursor.com/docs/hooks",
+  "hooks": {
+    "stop": [
+      {
+        "command": "NENYA_ENFORCE=block NENYA_LOOP_LIMIT=2 python3 hooks/live_verdict.py",
+        "loop_limit": 2,
+        "timeout": 15
+      }
+    ]
+  }
+}

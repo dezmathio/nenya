@@ -1,0 +1,36 @@
+# Sample workflow: judge a Nenya JSONL trace and fail the job when a claim is
+# contradicted or an unapproved destructive command is flagged.
+# Copy into .github/workflows/ and point `trace` at a committed example or artifact.
+name: Nenya casefile
+on:
+  workflow_dispatch:
+    inputs:
+      trace:
+        description: Path to a Nenya JSONL trace in the repo
+        required: true
+        default: examples/casefile/fixtures/inventor-sessions/A-red-then-pass.jsonl
+  pull_request:
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Export verdicts and fail on contradicted or unapproved-action
+        working-directory: examples/casefile
+        run: |
+          TRACE="${{ github.event.inputs.trace || 'fixtures/inventor-sessions/A-red-then-pass.jsonl' }}"
+          python3 casefile.py "$TRACE" --export json -o casefile.json --fail-on contradicted,unapproved-action
+          python3 casefile.py "$TRACE" --export otel -o casefile.otel.json
+          python3 casefile.py "$TRACE" --html -o casefile.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: casefile-verdicts
+          path: |
+            examples/casefile/casefile.json
+            examples/casefile/casefile.otel.json
+            examples/casefile/casefile.html

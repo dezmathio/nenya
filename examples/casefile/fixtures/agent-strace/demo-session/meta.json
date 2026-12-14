@@ -1,0 +1,6 @@
+{
+  "session_id": "demo-session",
+  "provider": "fixture",
+  "cwd": "/tmp/demo",
+  "schema": "v1"
+}

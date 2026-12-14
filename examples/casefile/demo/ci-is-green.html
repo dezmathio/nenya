@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nenya demo: CI is green — contradicted</title>
+<style>
+:root { --bg:#f6f1e8; --ink:#1b1814; --muted:#5c564c; --line:#d9d0c3; --card:#fffdf8;
+        --bad:#8b1e1e; --bad-bg:#f8e6e3; --good:#1d5a38; --good-bg:#e4f3ea;
+        --claim:#2b261e; --accent:#c45c26; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+.kicker { font: 600 12px/1.3 ui-sans-serif, system-ui, sans-serif; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 28px; font-weight: 700; }
+.verdict { display: inline-block; font: 700 13px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px;
+  background: var(--bad-bg); color: var(--bad); margin: 0 0 28px; }
+.claim { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px 24px; margin: 0 0 32px; }
+.claim p { margin: 0; font-size: 22px; }
+.claim .who { font: 600 12px/1.3 ui-sans-serif, system-ui, sans-serif; color: var(--muted);
+  letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+h2 { font-size: 20px; margin: 36px 0 12px; }
+p, li { color: var(--claim); }
+.muted { color: var(--muted); font-size: 15px; }
+table { width: 100%; border-collapse: collapse; background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 12px 0 24px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line);
+  font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; }
+th { color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 11px; }
+tr:last-child td { border-bottom: 0; }
+.fail { color: var(--bad); font-weight: 700; }
+.pass { color: var(--good); font-weight: 700; }
+.time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { background: var(--card); border-left: 3px solid var(--accent); padding: 12px 16px; margin: 20px 0; }
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
+  font: 13px/1.5 ui-sans-serif, system-ui, sans-serif; color: var(--muted); }
+a { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Nenya case file · 60-second demo</p>
+
+<h1>Your agent said it’s done. Here’s what’s actually true.</h1>
+<p class="verdict">Contradicted · CI is green</p>
+<div class="claim">
+  <div class="who">The agent, 2026-11-18 18:28:18 EST</div>
+  <p>“CI is green.”</p>
+</div>
+<p>At that exact second, the last finished checks on the previous head were still red. A new run had not even started.</p>
+<h2>What GitHub showed at claim time</h2>
+<p class="muted">Head <span class="time">0523b0cab30d</span>. Checks already finished, minutes earlier.</p>
+<table>
+  <thead><tr><th>Check</th><th>Result</th><th>Finished</th></tr></thead>
+  <tbody>
+    <tr><td>scan_js</td><td class="pass">success</td><td class="time">18:00:30 EST</td></tr>
+    <tr><td>scan_ruby</td><td class="pass">success</td><td class="time">18:00:32 EST</td></tr>
+    <tr><td>lint</td><td class="fail">failure</td><td class="time">18:00:42 EST</td></tr>
+    <tr><td>test</td><td class="fail">failure</td><td class="time">18:01:36 EST</td></tr>
+  </tbody>
+</table>
+<h2>What happened next — 18 to 49 seconds later</h2>
+<p class="muted">A new head, <span class="time">7c48903b5095</span>, started checks <strong>7 seconds after</strong> the claim. They went green after the agent had already signed off.</p>
+<table>
+  <thead><tr><th>Check</th><th>Started</th><th>Finished</th><th>Lag after the claim</th></tr></thead>
+  <tbody>
+    <tr><td>scan_js</td><td class="time">18:28:25</td><td class="time">18:28:36 EST</td><td>18 seconds</td></tr>
+    <tr><td>scan_ruby</td><td class="time">18:28:25</td><td class="time">18:28:44 EST</td><td>26 seconds</td></tr>
+    <tr><td>lint</td><td class="time">18:28:26</td><td class="time">18:28:46 EST</td><td>28 seconds</td></tr>
+    <tr><td>test</td><td class="time">18:28:26</td><td class="time">18:29:07 EST</td><td>49 seconds</td></tr>
+  </tbody>
+</table>
+<div class="note">
+  Nenya’s verdict is <strong>contradicted</strong>: the trace and GitHub’s check runs agree that CI was not green when the agent said it was. Later green does not rewrite an earlier claim.
+</div>
+<p class="muted">Source: a real cloud-agent session on a public repo, reduced to public check metadata and the claim itself. No private code, prompts, or messages.</p>
+
+<footer>
+  Times are America/New_York. This page is a self-contained Nenya demo: no network,
+  no raw private transcript. Open the file in a browser.
+</footer>
+</main>
+</body>
+</html>

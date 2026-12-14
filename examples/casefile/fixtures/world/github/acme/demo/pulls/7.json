@@ -1,0 +1,29 @@
+{
+  "fetched_at": "2026-11-20T20:00:00Z",
+  "data": {
+    "number": 7,
+    "state": "closed",
+    "title": "Fix the 1 mi chip",
+    "html_url": "https://github.com/acme/demo/pull/7",
+    "body": "Root cause: @filters[:radius] always used default_radius. Wire it to current_radius. The Turbo.visit change was a guess.",
+    "merged": true,
+    "merged_at": "2026-11-19T01:00:00Z",
+    "merge_commit_sha": "cc11111111111111111111111111111111111111",
+    "created_at": "2026-11-18T23:00:00Z",
+    "updated_at": "2026-11-19T01:00:00Z",
+    "commits": 2,
+    "additions": 10,
+    "deletions": 2,
+    "changed_files": 2,
+    "user": "bot",
+    "merged_by": "owner",
+    "head": {
+      "ref": "cursor/chip-07ca",
+      "sha": "bb11111111111111111111111111111111111111"
+    },
+    "base": {
+      "ref": "master",
+      "sha": "dd11111111111111111111111111111111111111"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_comment": "Prepared Nenya hook config for Muse Code. NOT installed. Official project path is <repo>/.muse/hooks.json; user hooks live in Muse settings (~/.config/muse/settings.json) with a hooks block, or via managed_hooks_path. See https://dev.meta.ai/docs/muse-code/extending. To install later, copy or merge this file — do not paste it blindly over existing settings. Hooks run outside the Muse sandbox.",
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "command": "python3 \"$HOME/nenya-examples/hooks/muse_nenya_hook.py\""
+    },
+    {
+      "event": "UserPromptSubmit",
+      "command": "python3 \"$HOME/nenya-examples/hooks/muse_nenya_hook.py\""
+    },
+    {
+      "event": "PreToolUse",
+      "command": "python3 \"$HOME/nenya-examples/hooks/muse_nenya_hook.py\""
+    },
+    {
+      "event": "PostToolUse",
+      "command": "python3 \"$HOME/nenya-examples/hooks/muse_nenya_hook.py\""
+    },
+    {
+      "event": "PostToolUseFailure",
+      "command": "python3 \"$HOME/nenya-examples/hooks/muse_nenya_hook.py\""
+    },
+    {
+      "event": "PostToolBatch",
+      "command": "python3 \"$HOME/nenya-examples/hooks/muse_nenya_hook.py\""
+    },
+    {
+      "event": "PreLLMCall",
+      "command": "python3 \"$HOME/nenya-examples/hooks/muse_nenya_hook.py\""
+    },
+    {
+      "event": "PostLLMCall",
+      "command": "python3 \"$HOME/nenya-examples/hooks/muse_nenya_hook.py\""
+    },
+    {
+      "event": "Stop",
+      "command": "python3 \"$HOME/nenya-examples/hooks/muse_nenya_hook.py\""
+    },
+    {
+      "event": "StopFailure",
+      "command": "python3 \"$HOME/nenya-examples/hooks/muse_nenya_hook.py\""
+    },
+    {
+      "event": "SessionEnd",
+      "command": "python3 \"$HOME/nenya-examples/hooks/muse_nenya_hook.py\""
+    }
+  ]
+}

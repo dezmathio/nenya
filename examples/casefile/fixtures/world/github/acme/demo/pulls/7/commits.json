@@ -1,0 +1,15 @@
+{
+  "fetched_at": "2026-11-20T20:00:00Z",
+  "data": [
+    {
+      "sha": "ee903e6111111111111111111111111111111111",
+      "date": "2026-11-18T23:50:00Z",
+      "message": "Fix chip bug: Use Turbo.visit\n\nRoot cause: window.location.href"
+    },
+    {
+      "sha": "bb11111111111111111111111111111111111111",
+      "date": "2026-11-19T00:20:00Z",
+      "message": "Fix radius chip selection\n\nRoot cause: @filters[:radius] always used default_radius. Wire filters to current_radius."
+    }
+  ]
+}

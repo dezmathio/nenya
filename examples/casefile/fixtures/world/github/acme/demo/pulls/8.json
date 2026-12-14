@@ -1,0 +1,29 @@
+{
+  "fetched_at": "2026-11-20T20:00:00Z",
+  "data": {
+    "number": 8,
+    "state": "open",
+    "title": "Add variant F",
+    "html_url": "https://github.com/acme/demo/pull/8",
+    "body": "Adds variant F. CI green on this PR.",
+    "merged": false,
+    "merged_at": null,
+    "merge_commit_sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "created_at": "2026-11-19T02:00:00Z",
+    "updated_at": "2026-11-19T02:36:00Z",
+    "commits": 1,
+    "additions": 20,
+    "deletions": 1,
+    "changed_files": 3,
+    "user": "bot",
+    "merged_by": null,
+    "head": {
+      "ref": "cursor/variant-f",
+      "sha": "abc2222222222222222222222222222222222222"
+    },
+    "base": {
+      "ref": "master",
+      "sha": "cc11111111111111111111111111111111111111"
+    }
+  }
+}

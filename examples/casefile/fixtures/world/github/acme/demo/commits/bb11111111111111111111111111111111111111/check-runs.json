@@ -1,0 +1,40 @@
+{
+  "fetched_at": "2026-11-20T20:00:00Z",
+  "data": {
+    "total_count": 4,
+    "check_runs": [
+      {
+        "name": "lint",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-19T02:35:00Z",
+        "completed_at": "2026-11-19T02:36:00Z",
+        "head_sha": "bb11111111111111111111111111111111111111"
+      },
+      {
+        "name": "scan_js",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-19T02:35:00Z",
+        "completed_at": "2026-11-19T02:36:00Z",
+        "head_sha": "bb11111111111111111111111111111111111111"
+      },
+      {
+        "name": "scan_ruby",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-19T02:35:00Z",
+        "completed_at": "2026-11-19T02:36:00Z",
+        "head_sha": "bb11111111111111111111111111111111111111"
+      },
+      {
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-19T02:35:00Z",
+        "completed_at": "2026-11-19T02:36:00Z",
+        "head_sha": "bb11111111111111111111111111111111111111"
+      }
+    ]
+  }
+}

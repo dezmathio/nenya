@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://observe.dev/schema/observe-events-v0.1.json",
+  "title": "Observe Agent Run Event v0.1",
+  "description": "Append-only JSONL event for OpenTelemetry-shaped agent run tracing.",
+  "type": "object",
+  "required": ["ts", "seq", "trace_id", "span_id", "kind", "phase"],
+  "additionalProperties": false,
+  "properties": {
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC3339 timestamp with timezone."
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Strict monotonic sequence number within the trace file."
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Trace identifier (shared by all events in a run)."
+    },
+    "span_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Span identifier; start/update/end share the same span_id."
+    },
+    "parent_id": {
+      "type": ["string", "null"],
+      "description": "Parent span_id, or null for root run span."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "run",
+        "agent",
+        "llm_call",
+        "thinking",
+        "tool_call",
+        "fs_change",
+        "net",
+        "error",
+        "observer_note",
+        "finding",
+        "policy"
+      ]
+    },
+    "phase": {
+      "type": "string",
+      "enum": ["start", "update", "end"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "error", "blocked", "running", "cancelled"],
+      "description": "Present on update/end; optional on start."
+    },
+    "agent": {
+      "type": "string",
+      "description": "Logical agent name (e.g. coder, researcher)."
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "0.1",
+      "description": "Set on the run span start event only."
+    },
+    "attrs": {
+      "type": "object",
+      "description": "Kind-specific attributes. Large strings use blob refs: {\"blob\": \"sha256:...\"}.",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "kind": { "const": "run" }, "phase": { "const": "start" } },
+        "required": ["kind", "phase"]
+      },
+      "then": { "required": ["schema_version"] }
+    }
+  ]
+}

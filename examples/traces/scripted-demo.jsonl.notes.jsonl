@@ -1,0 +1,3 @@
+{"kind": "observer_note", "seq": 0, "ts": "2026-11-04T19:16:10.198Z", "text": "Run 'demo-checkout' finished with 2 linter finding(s).", "span_ids": ["run_18ad3fb383e9"], "severity": "info"}
+{"kind": "observer_note", "seq": 1, "ts": "2026-11-04T19:16:10.198Z", "text": "Looks like a loop: `pytest -q` failed 3× without file changes — likely cents vs dollars in cart totals.", "span_ids": ["s_d5992f076a40", "s_4f3bff36438f", "s_3b534378a1a1"], "severity": "warning"}
+{"kind": "observer_note", "seq": 2, "ts": "2026-11-04T19:16:10.198Z", "text": "Stripe/API call was blocked by sandbox egress policy; continuing after blocked net is wasted effort.", "span_ids": ["s_4f4edd89fbbf"], "severity": "warning"}

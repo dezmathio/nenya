@@ -1,0 +1,12 @@
+{
+  "fetched_at": "2026-11-20T20:00:00Z",
+  "data": {
+    "path": "app/models/item.rb",
+    "ref": "master",
+    "snippet": "radius = current_radius",
+    "contains": {
+      "current_radius": true,
+      "missing_token": false
+    }
+  }
+}

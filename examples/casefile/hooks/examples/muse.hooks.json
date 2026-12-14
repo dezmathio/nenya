@@ -1,0 +1,9 @@
+{
+  "_comment": "EXAMPLE ONLY. Not installed. Official project path is <repo>/.muse/hooks.json. See https://dev.meta.ai/docs/muse-code/extending. Stop stdout fields are not fully specified there; this uses decision/reason as a best-effort continuation request (changelog 1.4.24: a Stop hook can keep the turn going or add a system message).",
+  "hooks": [
+    {
+      "event": "Stop",
+      "command": "NENYA_ENFORCE=block NENYA_LOOP_LIMIT=2 python3 hooks/live_verdict.py"
+    }
+  ]
+}

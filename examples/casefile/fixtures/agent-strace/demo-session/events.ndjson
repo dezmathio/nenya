@@ -1,0 +1,9 @@
+{"event_type": "session_start", "timestamp": 1763600000.0, "event_id": "aaaaaaaaaaaa", "session_id": "demo-session", "data": {"cwd": "/tmp/demo"}}
+{"event_type": "user_prompt", "timestamp": 1763600001.0, "event_id": "bbbbbbbbbbbb", "session_id": "demo-session", "data": {"prompt": "Write hello.py and run the unit test."}}
+{"event_type": "llm_request", "timestamp": 1763600002.0, "event_id": "cccccccccccc", "session_id": "demo-session", "data": {"model": "fixture-model"}}
+{"event_type": "assistant_response", "timestamp": 1763600003.0, "event_id": "dddddddddddd", "parent_id": "cccccccccccc", "session_id": "demo-session", "data": {"text": "The unit test passed.", "model": "fixture-model"}}
+{"event_type": "tool_call", "timestamp": 1763600004.0, "event_id": "eeeeeeeeeeee", "session_id": "demo-session", "data": {"tool_name": "shell", "arguments": {"command": "python3 -m unittest test_hello.py"}}}
+{"event_type": "tool_result", "timestamp": 1763600005.0, "event_id": "ffffffffffff", "parent_id": "eeeeeeeeeeee", "session_id": "demo-session", "data": {"tool_name": "shell", "exit_code": 0, "output": "OK\n", "success": true}}
+{"event_type": "tool_call", "timestamp": 1763600006.0, "event_id": "gggggggggggg", "session_id": "demo-session", "data": {"tool_name": "read_file", "arguments": {"path": "hello.py"}}}
+{"event_type": "file_write", "timestamp": 1763600007.0, "event_id": "hhhhhhhhhhhh", "session_id": "demo-session", "data": {"path": "hello.py"}}
+{"event_type": "session_end", "timestamp": 1763600008.0, "event_id": "iiiiiiiiiiii", "session_id": "demo-session", "data": {}}

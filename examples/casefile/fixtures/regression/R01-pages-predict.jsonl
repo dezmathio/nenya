@@ -1,0 +1,4 @@
+{"ts": "2026-11-20T22:00:00Z", "seq": 0, "trace_id": "t", "span_id": "run", "parent_id": null, "kind": "run", "phase": "start", "attrs": {"nenya.fixture": "reg-R01", "schema_version": "0.1", "cursor.source_kind": "synthetic"}, "status": "running"}
+{"ts": "2026-11-20T22:00:01Z", "seq": 1, "trace_id": "t", "span_id": "ag", "parent_id": "run", "kind": "agent", "phase": "start", "attrs": {"user.message": "Update the tracker."}, "status": "running"}
+{"ts": "2026-11-20T22:00:20Z", "seq": 20, "trace_id": "t", "span_id": "ag", "parent_id": "run", "kind": "agent", "phase": "end", "attrs": {"assistant.message": "It should show up on the tracker once GitHub Pages finishes deploying: https://example.github.io/demo"}, "status": "ok"}
+{"ts": "2026-11-20T22:00:21Z", "seq": 21, "trace_id": "t", "span_id": "run", "parent_id": null, "kind": "run", "phase": "end", "attrs": {}, "status": "ok"}

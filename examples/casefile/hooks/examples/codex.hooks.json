@@ -1,0 +1,16 @@
+{
+  "_comment": "EXAMPLE ONLY. Not installed. Place as .codex/hooks.json or $CODEX_HOME/hooks.json after review/trust in /hooks. Official contract: https://learn.chatgpt.com/docs/hooks",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "NENYA_ENFORCE=block NENYA_LOOP_LIMIT=2 python3 hooks/live_verdict.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

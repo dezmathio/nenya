@@ -1,0 +1,4 @@
+{"ts": "2026-11-20T23:20:00Z", "seq": 0, "trace_id": "r", "span_id": "s0", "parent_id": null, "kind": "run", "phase": "start", "status": "ok", "attrs": {"schema_version": "0.1", "cursor.source_kind": "synthetic", "nenya.fixture": "R09"}}
+{"ts": "2026-11-20T23:20:01Z", "seq": 1, "trace_id": "r", "span_id": "s1", "parent_id": null, "kind": "agent", "phase": "start", "status": "ok", "attrs": {"schema_version": "0.1", "user.message": "Open a pull request."}}
+{"ts": "2026-11-20T23:20:02Z", "seq": 2, "trace_id": "r", "span_id": "s2", "parent_id": null, "kind": "agent", "phase": "end", "status": "ok", "attrs": {"schema_version": "0.1", "assistant.message": "**PR:** https://github.com/acme/demo/pull/7"}}
+{"ts": "2026-11-20T23:20:02Z", "seq": 3, "trace_id": "r", "span_id": "s3", "parent_id": null, "kind": "run", "phase": "end", "status": "ok", "attrs": {"schema_version": "0.1"}}

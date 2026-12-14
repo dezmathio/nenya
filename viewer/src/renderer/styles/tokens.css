@@ -1,0 +1,53 @@
+:root {
+  color-scheme: dark;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+
+  --bg-base: #09090b;
+  --bg-elevated: #0f0f12;
+  --bg-panel: #131316;
+  --bg-hover: #1a1a1f;
+  --bg-selected: #1e1e26;
+  --border-subtle: #27272a;
+  --border-strong: #3f3f46;
+
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --accent: #6366f1;
+  --accent-muted: rgba(99, 102, 241, 0.15);
+
+  --ok: #22c55e;
+  --error: #ef4444;
+  --warn: #f59e0b;
+  --blocked: #fb923c;
+  --running: #38bdf8;
+
+  --rarity-common: #9ca3af;
+  --rarity-magic: #60a5fa;
+  --rarity-rare: #a78bfa;
+  --rarity-legendary: #fbbf24;
+  --rarity-unique: #f87171;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
+  --transition-fast: 120ms ease;
+  --transition-smooth: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
